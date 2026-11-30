@@ -22,7 +22,7 @@ The `public` directory contains the website; `server.js` serves it with Node's b
 
 ## Purchases, POs, and invoices
 
-Open PO Tracker to view purchases from all projects, including finished projects. Choose the owning project when adding an item or service, optional vendor, and optional PO number. The Purchases / POs / Invoices tab within each project shows the same records for that project. Check Bid sheet sent, PO received, Item / service received, and Invoice received as each event happens. Invoice received is disabled until the item or service is received. Undoing receipt clears invoice status after confirmation. This tracks status only; it does not create invoices, store documents, or process payments. Purchase counts show pending receipt, pending invoice, and completed purchases.
+Open PO Tracker to add an item or service, optional vendor, and optional PO number. You can add purchases before creating any projects. Check Bid sheet sent, PO received, Item / service received, and Invoice received as each event happens. Invoice received is disabled until the item or service is received. Undoing receipt clears invoice status after confirmation. This tracks status only; it does not create invoices, store documents, or process payments. Purchase counts show pending receipt, pending invoice, and completed purchases.
 
 Before updating your downloaded copy, click Download backup in the old copy. Extract the new GitHub ZIP fully, open public/index.html, and use Restore backup if your projects do not appear. Keep a backup before restoring, because restore replaces current projects. Older backups without purchases remain supported.
 
@@ -36,9 +36,9 @@ Calendar-year schedules roll forward automatically when opening the tracker in a
 
 ## Finished projects and backups
 
-Click Finish project to move a selected project into Project history. History retains tasks and purchases and excludes that project from active counts and reminders. Select it in History to inspect or restore it. Projects are never automatically finished merely because all current tasks are checked.
+Click Finish project to move a selected project into Project history. History retains tasks and excludes that project from active counts and reminders. Select it in History to inspect or restore it. Projects are never automatically finished merely because all current tasks are checked.
 
-New JSON backups contain projects (including history), employees, review completions, and reminder preferences. Restoring a new backup replaces all of that data. Older project-only backups still work; they replace projects while preserving the current employee roster and reminder preferences. Automatic saving is paused if existing saved data cannot be read, so corrupt or unsupported data is not overwritten.
+Version 3 JSON backups contain projects (including history), standalone purchases, employees, review completions, and reminder preferences. Restoring a full backup replaces all of that data. Purchases from older backups or browser data move into PO Tracker, including purchases previously saved under finished projects. Older project-only backups replace projects while preserving employees and reminder preferences. If a project-only backup contains purchase lists, those lists also replace the current purchases. Automatic saving is paused if existing saved data cannot be read, so corrupt or unsupported data is not overwritten.
 
 Before updating, download a backup in the old tracker. Extract the complete new ZIP, including the new public/evaluations.js file. Open public/index.html and restore your backup. Use the updated version for future backups; old tracker versions do not understand the new backup format. No installation is required for opening the files directly; npm test runs the date, reminder, and annual-schedule tests with Node.js.
 
@@ -58,6 +58,6 @@ Employee records contain initiation/interim/final due dates, completion, and opt
 
 ## Navigation
 
-Dashboard is the starting screen with compact counts and reminders. Projects contains active projects and History; each selected project has Tasks and Purchases / POs / Invoices tabs. PO Tracker shows purchases across projects. Employees contains the roster, evaluation schedules, development notes, and employee history. Add an employee and review guidance expand only when needed. Backup contains Download backup and Restore backup. Dashboard reminders open the relevant project or employee. Arrow keys, Home, and End navigate tab groups. Switching tabs keeps form drafts in place; use each form's Save button to persist notes before making other changes or closing the page.
+Dashboard is the starting screen with compact counts and reminders. Projects contains tasks for active projects and History. PO Tracker contains standalone purchase orders and invoices. Employees contains the roster, evaluation schedules, development notes, and employee history. Add an employee and review guidance expand only when needed. Backup contains Download backup and Restore backup. Dashboard reminders open the relevant project or employee. Arrow keys, Home, and End navigate the main tabs. Switching tabs keeps form drafts in place; use each form's Save button to persist notes before making other changes or closing the page.
 
-This organization changes no saved-data format. Back up before downloading the full updated ZIP, extract it, and open public/index.html. Include public/navigation.js with the other website files. In the updated tracker, restore your JSON through the Backup tab.
+Back up before downloading the full updated ZIP, extract it, and open public/index.html. Include public/navigation.js with the other website files. In the updated tracker, restore your JSON through the Backup tab.

@@ -29,28 +29,12 @@
 </section>
 <section id="view-projects" role="tabpanel" aria-labelledby="tab-projects" hidden><div class="workspace"><aside><h2>Projects</h2><form id="project-form"><label for="project-name">New project name</label><div class="input-row"><input id="project-name" maxlength="100" placeholder="e.g. Launch my website" required><button type="submit" aria-label="Create project">+</button></div></form><nav id="projects" aria-label="Active projects"></nav><details id="project-history-section"><summary>Project history <span id="history-count"></span></summary><nav id="project-history" aria-label="Finished projects"></nav></details></aside>
 <section class="board"><div class="board-heading"><div><h2 id="project-title">Select a project</h2></div><div class="project-actions"><button id="archive-project" class="quiet" hidden>Finish project</button><button id="delete-project" class="quiet" hidden>Delete project</button></div></div><p id="empty">Start by creating a project on the left. Then break it into small, doable tasks.</p>
-<div id="project-content" hidden><div role="tablist" aria-label="Project sections" class="project-tabs">
-<button id="tab-tasks" role="tab" data-project-view="tasks" aria-controls="project-tasks" aria-selected="true">Tasks</button>
-<button id="tab-purchases" role="tab" data-project-view="purchases" aria-controls="project-purchases" aria-selected="false" tabindex="-1">Purchases / POs / Invoices</button></div>
-<section id="project-tasks" role="tabpanel" aria-labelledby="tab-tasks"><form id="task-form"><div><label for="task-name">What needs to get done?</label><input id="task-name" maxlength="200" placeholder="Add a task…" required></div><div><label for="task-date">Deadline (optional)</label><input id="task-date" type="date"></div><button type="submit">Add task</button></form><div class="filters" role="group" aria-label="Filter tasks"><button data-filter="all" aria-pressed="true">All</button><button data-filter="open" aria-pressed="false">Pending</button><button data-filter="done" aria-pressed="false">Completed</button></div><ul id="tasks"></ul><p id="no-tasks"></p></section>
-<section id="project-purchases" class="purchases-section" role="tabpanel" aria-labelledby="tab-purchases" hidden>
-<h2 id="purchases-title">Purchases, POs &amp; invoices</h2>
-<p>Track each purchase from bid sheet to invoice. Confirm receipt of the item or service before recording an invoice.</p>
-<form id="purchase-form" class="purchase-form">
-<div><label for="purchase-name">Item or service</label><input id="purchase-name" maxlength="200" placeholder="e.g. Equipment rental" required></div>
-<div><label for="purchase-vendor">Vendor (optional)</label><input id="purchase-vendor" maxlength="100" placeholder="Company name"></div>
-<div><label for="purchase-po">PO number (optional)</label><input id="purchase-po" maxlength="100" placeholder="PO number"></div>
-<button type="submit">Add purchase</button>
-</form>
-<p id="purchase-summary" class="purchase-summary" role="status"></p><ul id="purchases"></ul><p id="no-purchases"></p>
-</section></div>
+<div id="project-content" hidden><form id="task-form"><div><label for="task-name">What needs to get done?</label><input id="task-name" maxlength="200" placeholder="Add a task…" required></div><div><label for="task-date">Deadline (optional)</label><input id="task-date" type="date"></div><button type="submit">Add task</button></form><div class="filters" role="group" aria-label="Filter tasks"><button data-filter="all" aria-pressed="true">All</button><button data-filter="open" aria-pressed="false">Pending</button><button data-filter="done" aria-pressed="false">Completed</button></div><ul id="tasks"></ul><p id="no-tasks"></p></div>
 </section></div></section>
 <section id="view-po-tracker" class="panel" role="tabpanel" aria-labelledby="tab-po-tracker" hidden>
 <h2>PO Tracker</h2>
-<p>Track purchases across projects. Confirm receipt of the item or service before recording its invoice.</p>
-<p id="po-tracker-no-projects" hidden>Create a project to start tracking purchases. <button type="button" data-open-view="projects">Open projects</button></p>
+<p>Track purchase orders and invoices. Confirm receipt of the item or service before recording its invoice.</p>
 <form id="po-tracker-form" class="purchase-form">
-<div><label for="po-tracker-project">Project</label><select id="po-tracker-project" required></select></div>
 <div><label for="po-tracker-name">Item or service</label><input id="po-tracker-name" maxlength="200" required></div>
 <div><label for="po-tracker-vendor">Vendor (optional)</label><input id="po-tracker-vendor" maxlength="100"></div>
 <div><label for="po-tracker-po">PO number (optional)</label><input id="po-tracker-po" maxlength="100"></div>
