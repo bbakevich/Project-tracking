@@ -22,7 +22,7 @@ The `public` directory contains the website; `server.js` serves it with Node's b
 
 ## Purchases, POs, and invoices
 
-Select a project and use Purchases, POs & invoices to add an item or service, optional vendor, and optional PO number. Check Bid sheet sent, PO received, Item / service received, and Invoice received as each event happens. Invoice received is disabled until the item or service is received. Undoing receipt clears invoice status after confirmation. This tracks status only; it does not create invoices, store documents, or process payments. Purchase counts show pending receipt, pending invoice, and completed purchases.
+Open PO Tracker to view purchases from all projects, including finished projects. Choose the owning project when adding an item or service, optional vendor, and optional PO number. The Purchases / POs / Invoices tab within each project shows the same records for that project. Check Bid sheet sent, PO received, Item / service received, and Invoice received as each event happens. Invoice received is disabled until the item or service is received. Undoing receipt clears invoice status after confirmation. This tracks status only; it does not create invoices, store documents, or process payments. Purchase counts show pending receipt, pending invoice, and completed purchases.
 
 Before updating your downloaded copy, click Download backup in the old copy. Extract the new GitHub ZIP fully, open public/index.html, and use Restore backup if your projects do not appear. Keep a backup before restoring, because restore replaces current projects. Older backups without purchases remain supported.
 
@@ -58,6 +58,6 @@ Employee records contain initiation/interim/final due dates, completion, and opt
 
 ## Navigation
 
-Dashboard is the starting screen with compact counts and reminders. Projects contains active projects and History; each selected project has Tasks and Purchases / POs / Invoices tabs. Employees contains the roster, evaluation schedules, development notes, and employee history. Add an employee and review guidance expand only when needed. Backup contains Download backup and Restore backup. Dashboard reminders open the relevant project or employee. Arrow keys, Home, and End navigate tab groups. Switching tabs keeps form drafts in place; use each form's Save button to persist notes before making other changes or closing the page.
+Dashboard is the starting screen with compact counts and reminders. Projects contains active projects and History; each selected project has Tasks and Purchases / POs / Invoices tabs. PO Tracker shows purchases across projects. Employees contains the roster, evaluation schedules, development notes, and employee history. Add an employee and review guidance expand only when needed. Backup contains Download backup and Restore backup. Dashboard reminders open the relevant project or employee. Arrow keys, Home, and End navigate tab groups. Switching tabs keeps form drafts in place; use each form's Save button to persist notes before making other changes or closing the page.
 
 This organization changes no saved-data format. Back up before downloading the full updated ZIP, extract it, and open public/index.html. Include public/navigation.js with the other website files. In the updated tracker, restore your JSON through the Backup tab.

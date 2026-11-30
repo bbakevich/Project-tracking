@@ -51,8 +51,9 @@ function render() {
   $('empty').hidden=!!project; $('project-content').hidden=!project; $('delete-project').hidden=!project;
   $('archive-project').hidden = !project;
   $('archive-project').textContent = project?.archived ? 'Restore project' : 'Finish project';
+  renderPOTracker(active, history);
   if (!project) return;
-  renderPurchases(project);
+  renderPurchases(purchaseRecords([project]), 'purchase', 'purchases', 'no-purchases');
   const tasks=project.tasks
     .filter(t=>filter==='all'||(filter==='done'?t.done:!t.done))
     .sort((a,b)=>(a.date || '9999-12-31').localeCompare(b.date || '9999-12-31'));
@@ -69,14 +70,34 @@ $('task-form').onsubmit=e=>{e.preventDefault();const p=projects.find(p=>p.id===s
 $('delete-project').onclick=()=>{const p=projects.find(p=>p.id===selected);if(p&&confirm(`Delete “${p.name}” and all its tasks and purchases?`)){projects=projects.filter(x=>x.id!==selected);selected=projects.find(x=>!x.archived)?.id;save();}};
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(stateForBackup(),null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download='project-tracker-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-function renderPurchases(project) {
-  const purchases = project.purchases;
-  $('no-purchases').textContent = purchases.length ? '' : 'No purchases yet. Add an item or service above.';
-  $('purchase-summary').textContent = purchases.length ? `${purchases.length} purchases · ${purchases.filter(x => !x.received).length} awaiting receipt · ${purchases.filter(x => x.received && !x.invoice).length} awaiting invoice · ${purchases.filter(x => x.invoice).length} complete` : '';
-  $('purchases').replaceChildren(...purchases.map(purchase => {
+function purchaseRecords(projects) {
+  return projects.flatMap(project => project.purchases.map(purchase => ({project, purchase})));
+}
+function renderPOTracker(active, history) {
+  const projectSelect = $('po-tracker-project');
+  const previousProject = projectSelect.value;
+  const options = [...active, ...history].map(project => {
+    const option = el('option', project.archived ? project.name + ' (Finished)' : project.name);
+    option.value = project.id;
+    return option;
+  });
+  projectSelect.replaceChildren(...options);
+  if (options.some(option => option.value === previousProject)) projectSelect.value = previousProject;
+  $('po-tracker-form').hidden = !options.length;
+  $('po-tracker-no-projects').hidden = !!options.length;
+  renderPurchases(purchaseRecords([...active, ...history]), 'po-tracker', 'po-tracker-purchases', 'po-tracker-empty', true);
+  $('po-tracker-empty').hidden = !options.length;
+}
+function renderPurchases(records, prefix, listId, emptyId, showProject = false) {
+  const purchases = records.map(({purchase}) => purchase);
+  $(emptyId).textContent = purchases.length ? '' : 'No purchases yet. Add an item or service above.';
+  const count = purchases.length === 1 ? '1 purchase' : `${purchases.length} purchases`;
+  $(prefix + '-summary').textContent = purchases.length ? `${count} · ${purchases.filter(x => !x.received).length} awaiting receipt · ${purchases.filter(x => x.received && !x.invoice).length} awaiting invoice · ${purchases.filter(x => x.invoice).length} complete` : '';
+  $(listId).replaceChildren(...records.map(({project, purchase}, index) => {
     const card = el('li', null, 'purchase-card');
     const header = el('div', null, 'purchase-heading');
     const info = el('div'); info.append(el('h3', purchase.name));
+    if (showProject) info.append(el('p', project.archived ? project.name + ' (Finished)' : project.name));
     const details = [purchase.vendor, purchase.po ? 'PO: ' + purchase.po : ''].filter(Boolean).join(' · ');
     if (details) info.append(el('p', details));
     const remove = el('button', 'Delete', 'quiet'); remove.setAttribute('aria-label', 'Delete purchase ' + purchase.name);
@@ -88,11 +109,13 @@ function renderPurchases(project) {
       const check = el('input'); check.type = 'checkbox';check.checked = purchase[field];check.dataset.step = field;
       check.disabled = field === 'invoice' && !purchase.received;
       check.onchange = () => {
-        if (field === 'invoice' && !purchase.received) { render(); return; }
-        if (field === 'received' && !check.checked && purchase.invoice && !confirm('Removing receipt also clears Invoice received. Continue?')) { render(); return; }
+        if (field === 'invoice' && !purchase.received) { check.checked = false; return; }
+        if (field === 'received' && !check.checked && purchase.invoice && !confirm('Removing receipt also clears Invoice received. Continue?')) { check.checked = true; return; }
         purchase[field] = check.checked;
         if (!purchase.received) purchase.invoice = false;
+        const restoreFocus = document.activeElement === check;
         save();
+        if (restoreFocus) $(listId).children[index]?.querySelector(`[data-step="${field}"]`).focus();
       };
       label.append(check, el('span', title));steps.append(label);
     }
@@ -102,12 +125,29 @@ function renderPurchases(project) {
     return card;
   }));
 }
-$('purchase-form').onsubmit = e => {
-  e.preventDefault(); const project = projects.find(p => p.id === selected), name = $('purchase-name').value.trim();
-  if (!project || !name) return;
-  project.purchases.push({id: crypto.randomUUID(), name, vendor: $('purchase-vendor').value.trim(), po: $('purchase-po').value.trim(), bidSent: false, poReceived: false, received: false, invoice: false});
-  e.target.reset();save();$('purchase-name').focus();
-};
+for (const [prefix, getProjectId] of [
+  ['purchase', () => selected],
+  ['po-tracker', () => $('po-tracker-project').value]
+]) {
+  $(prefix + '-form').onsubmit = event => {
+    event.preventDefault();
+    const projectId = getProjectId();
+    const project = projects.find(p => p.id === projectId);
+    const nameInput = $(prefix + '-name');
+    const name = nameInput.value.trim();
+    if (!project || !name) return;
+    project.purchases.push({
+      id: crypto.randomUUID(), name,
+      vendor: $(prefix + '-vendor').value.trim(), po: $(prefix + '-po').value.trim(),
+      bidSent: false, poReceived: false, received: false, invoice: false
+    });
+    nameInput.value = '';
+    $(prefix + '-vendor').value = '';
+    $(prefix + '-po').value = '';
+    save();
+    nameInput.focus();
+  };
+}
 $('restore').onclick = () => $('import').click();
 $('import').onchange = async e => {
   const file = e.target.files[0];if (!file) return;

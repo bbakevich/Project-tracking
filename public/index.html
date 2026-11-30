@@ -7,6 +7,7 @@
 <nav class="app-tabs" role="tablist" aria-label="Workspace">
 <button id="tab-dashboard" role="tab" data-view="dashboard" aria-controls="view-dashboard" aria-selected="true">Dashboard</button>
 <button id="tab-projects" role="tab" data-view="projects" aria-controls="view-projects" aria-selected="false" tabindex="-1">Projects</button>
+<button id="tab-po-tracker" role="tab" data-view="po-tracker" aria-controls="view-po-tracker" aria-selected="false" tabindex="-1">PO Tracker</button>
 <button id="tab-employees" role="tab" data-view="employees" aria-controls="view-employees" aria-selected="false" tabindex="-1">Employees</button>
 <button id="tab-backup" role="tab" data-view="backup" aria-controls="view-backup" aria-selected="false" tabindex="-1">Backup</button>
 </nav>
@@ -41,8 +42,21 @@
 <div><label for="purchase-po">PO number (optional)</label><input id="purchase-po" maxlength="100" placeholder="PO number"></div>
 <button type="submit">Add purchase</button>
 </form>
-<p id="purchase-summary" role="status"></p><ul id="purchases"></ul><p id="no-purchases"></p>
+<p id="purchase-summary" class="purchase-summary" role="status"></p><ul id="purchases"></ul><p id="no-purchases"></p>
 </section></div>
 </section></div></section>
+<section id="view-po-tracker" class="panel" role="tabpanel" aria-labelledby="tab-po-tracker" hidden>
+<h2>PO Tracker</h2>
+<p>Track purchases across projects. Confirm receipt of the item or service before recording its invoice.</p>
+<p id="po-tracker-no-projects" hidden>Create a project to start tracking purchases. <button type="button" data-open-view="projects">Open projects</button></p>
+<form id="po-tracker-form" class="purchase-form">
+<div><label for="po-tracker-project">Project</label><select id="po-tracker-project" required></select></div>
+<div><label for="po-tracker-name">Item or service</label><input id="po-tracker-name" maxlength="200" required></div>
+<div><label for="po-tracker-vendor">Vendor (optional)</label><input id="po-tracker-vendor" maxlength="100"></div>
+<div><label for="po-tracker-po">PO number (optional)</label><input id="po-tracker-po" maxlength="100"></div>
+<button type="submit">Add purchase</button>
+</form>
+<p id="po-tracker-summary" class="purchase-summary" role="status"></p><ul id="po-tracker-purchases"></ul><p id="po-tracker-empty"></p>
+</section>
 <section id="view-backup" class="panel" role="tabpanel" aria-labelledby="tab-backup" hidden><h2>Backup &amp; restore</h2><p>Download a backup before updating the tracker. It includes projects, purchases, employees, review deadlines, and development notes.</p><p>Saved in this browser only. Clearing browser data removes your records.</p> <button id="export" class="quiet">Download backup</button> <button id="restore" class="quiet" type="button">Restore backup</button><input id="import" type="file" accept=".json,application/json" hidden></section><footer>Your data stays in this browser. Use the Backup tab to keep a separate copy.</footer>
 </main></body></html>
